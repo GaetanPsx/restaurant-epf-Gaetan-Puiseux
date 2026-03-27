@@ -1,6 +1,7 @@
 package fr.epf.restaurant.service.impl;
 
 import fr.epf.restaurant.dao.CommandeClientDao;
+import fr.epf.restaurant.dto.CommandeClientDetailDto;
 import fr.epf.restaurant.dto.CommandeClientDto;
 import fr.epf.restaurant.service.CommandeClientService;
 import org.springframework.stereotype.Service;
@@ -19,5 +20,10 @@ public class CommandeClientServiceImpl implements CommandeClientService {
     @Override
     public List<CommandeClientDto> getAll() {
         return commandeClientDao.findAll();
+    }
+
+    @Override
+    public CommandeClientDetailDto getDetailById(Long id) {
+        return commandeClientDao.findDetailById(id);
     }
 }

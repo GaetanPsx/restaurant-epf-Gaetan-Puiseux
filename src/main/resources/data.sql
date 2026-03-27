@@ -77,3 +77,15 @@ INSERT INTO FOURNISSEUR_INGREDIENT (fournisseur_id, ingredient_id, prix_unitaire
     (2, 6, 0.09),   -- Transgourmet: Beurre           0.09 €/g
     (2, 7, 0.04);   -- Transgourmet: Pommes de terre  0.04 €/g
 
+-- ============================================================
+-- Commandes client de test
+-- ============================================================
+
+INSERT INTO COMMANDE_CLIENT (client_id, date_commande, statut) VALUES
+                                                                   (1, CURRENT_TIMESTAMP, 'EN_ATTENTE'),
+                                                                   (2, CURRENT_TIMESTAMP, 'EN_PREPARATION');
+
+INSERT INTO LIGNE_COMMANDE_CLIENT (commande_client_id, plat_id, quantite) VALUES
+                                                                              (1, 1, 2),
+                                                                              (1, 2, 1),
+                                                                              (2, 3, 1);

@@ -1,18 +1,23 @@
 package fr.epf.restaurant.dto;
 
+import fr.epf.restaurant.model.Client;
+
+import java.util.List;
+
 public class CommandeClientDto {
 
     private Long id;
-    private Long clientId;
+    private Client client;
     private String dateCommande;
     private String statut;
+    private List<LigneCommandeClientDto> lignes;
 
     public CommandeClientDto() {
     }
 
-    public CommandeClientDto(Long id, Long clientId, String dateCommande, String statut) {
+    public CommandeClientDto(Long id, Client client, String dateCommande, String statut) {
         this.id = id;
-        this.clientId = clientId;
+        this.client = client;
         this.dateCommande = dateCommande;
         this.statut = statut;
     }
@@ -25,12 +30,12 @@ public class CommandeClientDto {
         this.id = id;
     }
 
-    public Long getClientId() {
-        return clientId;
+    public Client getClient() {
+        return client;
     }
 
-    public void setClientId(Long clientId) {
-        this.clientId = clientId;
+    public void setClient(Client client) {
+        this.client = client;
     }
 
     public String getDateCommande() {
@@ -47,5 +52,13 @@ public class CommandeClientDto {
 
     public void setStatut(String statut) {
         this.statut = statut;
+    }
+
+    public List<LigneCommandeClientDto> getLignes() {
+        return lignes;
+    }
+
+    public void setLignes(List<LigneCommandeClientDto> lignes) {
+        this.lignes = lignes;
     }
 }
