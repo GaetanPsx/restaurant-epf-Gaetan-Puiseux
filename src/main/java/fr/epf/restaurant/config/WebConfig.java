@@ -15,11 +15,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
 
-/**
- * Configuration Spring MVC.
- * Scanne uniquement le package controller pour ne pas re-créer les beans DAO/Service
- * déjà enregistrés dans le contexte racine (AppConfig).
- */
+
 @Configuration
 @EnableWebMvc
 @ComponentScan(basePackages = "fr.epf.restaurant.controller")

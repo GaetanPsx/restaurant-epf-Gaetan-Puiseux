@@ -5,10 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Expose la documentation OpenAPI 3.0 au format JSON sur /v3/api-docs
- * et une page Swagger UI sur /swagger.
- */
+
 @RestController
 public class OpenApiController {
 

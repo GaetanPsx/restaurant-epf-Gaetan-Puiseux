@@ -13,4 +13,23 @@ public interface CommandeClientDao {
     CommandeClientDetailDto findDetailById(Long id);
 
     List<LigneCommandeClientDto> findLignesByCommandeId(Long commandeId);
+
+    Long createCommande(Long clientId);
+
+    void createLigneCommande(Long commandeId, Long platId, Integer quantite);
+
+    boolean existsClientById(Long clientId);
+
+    boolean existsPlatById(Long platId);
+
+    String findStatutById(Long commandeId);
+
+    void updateStatut(Long commandeId, String statut);
+
+    boolean hasStockSuffisant(Long commandeId);
+
+    void decrementerStock(Long commandeId);
+
+    void deleteCommande(Long id);
+
 }

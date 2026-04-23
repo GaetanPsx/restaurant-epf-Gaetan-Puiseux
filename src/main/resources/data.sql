@@ -89,3 +89,13 @@ INSERT INTO LIGNE_COMMANDE_CLIENT (commande_client_id, plat_id, quantite) VALUES
                                                                               (1, 1, 2),
                                                                               (1, 2, 1),
                                                                               (2, 3, 1);
+-- Commandes fournisseur de test
+INSERT INTO COMMANDE_FOURNISSEUR (fournisseur_id, date_commande, statut) VALUES
+                                                                             (1, CURRENT_TIMESTAMP, 'EN_ATTENTE'),
+                                                                             (2, CURRENT_TIMESTAMP, 'ENVOYEE');
+
+INSERT INTO LIGNE_COMMANDE_FOURNISSEUR (commande_fournisseur_id, ingredient_id, quantite_commandee, prix_unitaire) VALUES
+                                                                                                                       (1, 1, 500.0, 0.06),
+                                                                                                                       (1, 2,  24.0, 0.42),
+                                                                                                                       (2, 3, 200.0, 0.07),
+                                                                                                                       (2, 4, 150.0, 0.16);

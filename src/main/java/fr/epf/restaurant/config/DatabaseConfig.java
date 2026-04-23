@@ -13,12 +13,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.sql.DataSource;
 import java.sql.SQLException;
 
-/**
- * Configuration de la base de données H2 en mémoire.
- *
- * EmbeddedDatabaseBuilder exécute automatiquement schema.sql puis data.sql
- * à chaque démarrage du contexte Spring, garantissant un état initial propre.
- */
+
 @Configuration
 @EnableTransactionManagement
 public class DatabaseConfig {
@@ -54,10 +49,7 @@ public class DatabaseConfig {
         return new JdbcTemplate(dataSource);
     }
 
-    /**
-     * Gestionnaire de transactions requis pour que @Transactional fonctionne.
-     * En cas de RuntimeException, la transaction est automatiquement annulée (rollback).
-     */
+
     @Bean
     public PlatformTransactionManager transactionManager(DataSource dataSource) {
         return new DataSourceTransactionManager(dataSource);

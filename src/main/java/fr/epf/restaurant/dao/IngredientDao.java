@@ -89,4 +89,24 @@ public class IngredientDao {
             return null;
         }
     }
+    public List<Ingredient> findAlertesAfterCommande(Long commandeId) {
+        String sql = """
+        SELECT DISTINCT i.id, i.nom, i.unite, i.stock_actuel, i.seuil_alerte
+        FROM INGREDIENT i
+        JOIN PLAT_INGREDIENT pi ON pi.ingredient_id = i.id
+        JOIN LIGNE_COMMANDE_CLIENT lcc ON lcc.plat_id = pi.plat_id
+        WHERE lcc.commande_client_id = ?
+          AND i.stock_actuel < i.seuil_alerte
+        """;
+        return jdbcTemplate.query(sql, (rs, rowNum) ->
+                new Ingredient(
+                        rs.getLong("id"),
+                        rs.getString("nom"),
+                        rs.getDouble("stock_actuel"),
+                        rs.getString("unite"),
+                        rs.getDouble("seuil_alerte")
+                ), commandeId
+        );
+    }
+
 }
